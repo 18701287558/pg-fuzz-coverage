@@ -1,0 +1,21 @@
+=== AP1 (basic) start 17:14:44 ===
+  schema check: t1=200 doc_items=
+  TRAP=0
+  cov ok 11276296B
+=== AP1 DONE 17:21:40 TRAP=0 ===
+=== B1 (rich) start 17:21:40 ===
+  schema check: t1=200 doc_items=300
+  TRAP=0
+  cov ok 11321121B
+=== B1 DONE 17:28:35 TRAP=0 ===
+=== AP2 (basic) start 17:28:36 ===
+  schema check: t1=200 doc_items=
+  TRAP=0
+  cov ok 11263182B
+=== AP2 DONE 17:35:32 TRAP=0 ===
+=== B2 (rich) start 17:35:32 ===
+  schema check: t1=200 doc_items=300
+  TRAP=0
+  cov ok 11321799B
+=== B2 DONE 17:42:23 TRAP=0 ===
+ALL_REP_DONE

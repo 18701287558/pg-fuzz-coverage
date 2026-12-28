@@ -1,0 +1,5 @@
+﻿{"files":[
+ {"filename":"src/backend/executor/nodeAgg.c","line_covered":820,"line_total":910,"branch_covered":140,"branch_total":176},
+ {"filename":"src/backend/parser/parse_expr.c","line_covered":610,"line_total":640,"branch_covered":95,"branch_total":110},
+ {"filename":"src/backend/optimizer/plan/planner.c","line_covered":1200,"line_total":1500,"branch_covered":210,"branch_total":300}
+],"line_covered":2630,"line_total":3050,"branch_covered":445,"branch_total":586,"function_covered":300,"function_total":340}

@@ -1,0 +1,36 @@
+$ pg_config --version
+PostgreSQL 17.12
+
+$ postgres -D data-ucrt        (server log, real)
+LOG:  starting PostgreSQL 17.12 on x86_64-w64-mingw32, compiled by x86_64-w64-mingw32-gcc.exe (Rev7, Built by MSYS2 project) 16.2.0, 64-bit
+LOG:  listening on IPv4 address "127.0.0.1", port 5432
+LOG:  database system is ready to accept connections
+
+$ sqlsmith --target="host=127.0.0.1 port=5432 dbname=test user=postgres"
+SQLsmith 146e8a5-dirty
+  round 1: 11:03:05 - 11:18:15  (system catalogs only)
+  round 2: 11:25:56 - 11:36:47  (user tables t1,t2,t3 present)
+  total  ~26 min
+
+$ grep -c 'TRAP:' pg_ucrt.log pg_ucrt2.log
+pg_ucrt.log:0        <- assertion failures during run 1
+pg_ucrt2.log:0       <- assertion failures during run 2
+
+$ lcov -c -d . --rc lcov_branch_coverage=1     (summary)
+(processed 2390+ .gcda files)
+
+$ coverage totals (lcov -> report/coverage_summary.json)
+branches : 70054 / 283096  = 24.75%
+lines    : 142512 / 416094  = 34.25%
+functions: 10223 / 22409  = 45.62%
+
+$ top files by branch count (from report/coverage_summary.md)
+
+|---|---|---|---|---|
+| 1 | `./src/backend/commands/tablecmds.c` | 6.7% | 360/5406 | 11.0% |
+| 2 | `./src/backend/utils/adt/ruleutils.c` | 26.2% | 1015/3869 | 36.4% |
+| 3 | `./src/backend/nodes/equalfuncs.funcs.c` | 10.4% | 333/3208 | 18.3% |
+| 4 | `./src/backend/access/heap/heapam.c` | 37.9% | 1158/3057 | 58.7% |
+| 5 | `./src/backend/utils/adt/formatting.c` | 12.2% | 318/2616 | 20.6% |
+| 6 | `./src/backend/utils/adt/numeric.c` | 33.5% | 858/2564 | 50.5% |
+| 7 | `./src/backend/utils/adt/varlena.c` | 27.0% | 670/2479 | 50.4% |

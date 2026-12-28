@@ -1,0 +1,17 @@
+{
+  "branches": {
+    "hit": 70054,
+    "found": 283096,
+    "percent": 24.75
+  },
+  "lines": {
+    "hit": 142512,
+    "found": 416094,
+    "percent": 34.25
+  },
+  "functions": {
+    "hit": 10223,
+    "found": 22409,
+    "percent": 45.62
+  }
+}
